@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Temptation</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #2b0000, #000);
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+      color: #fff;
+      animation: pulseBg 6s infinite alternate;
+    }
+
+    @keyframes pulseBg {
+      from {
+        background-position: 0% 50%;
+      }
+      to {
+        background-position: 100% 50%;
+      }
+    }
+
+    .container {
+      text-align: center;
+      animation: fadeIn 2s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 40px;
+      color: #ff4d6d;
+      text-shadow:
+        0 0 10px rgba(255, 77, 109, 0.6),
+        0 0 30px rgba(255, 77, 109, 0.4);
+      animation: slowPulse 3s infinite;
+    }
+
+    @keyframes slowPulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    button {
+      padding: 18px 40px;
+      font-size: 1.3rem;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #ff4d6d, #ff1a40);
+      color: white;
+      box-shadow:
+        0 0 20px rgba(255, 77, 109, 0.8),
+        0 0 40px rgba(255, 26, 64, 0.6);
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.15);
+      box-shadow:
+        0 0 30px rgba(255, 77, 109, 1),
+        0 0 60px rgba(255, 26, 64, 0.9);
+    }
+
+    #noBtn {
+      background: #1a1a1a;
+      color: #aaa;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+    }
+
+    #final {
+      font-size: 5rem;
+      color: #ff4d6d;
+      text-shadow:
+        0 0 20px rgba(255, 77, 109, 0.8),
+        0 0 60px rgba(255, 26, 64, 0.9);
+      animation: breathe 2s infinite;
+    }
+
+    @keyframes breathe {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container" id="content">
+    <h1>Do u want to fuck me?</h1>
+    <div class="buttons">
+      <button id="yesBtn">Yes</button>
+      <button id="noBtn">No</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const content = document.getElementById("content");
+
+    let scale = 1;
+
+    noBtn.addEventListener("click", () => {
+      scale += 0.35;
+      noBtn.style.transform = `scale(${scale})`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+      content.innerHTML = `<div id="final">WHEN.</div>`;
+    });
+  </script>
+</body>
+</html>
